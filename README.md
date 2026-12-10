@@ -1,7 +1,14 @@
 # Flight_tracker
 
 ## Описание:
-Flight_tracker - это программа, которая собирает данные о самолетах в воздушных пространствах стран.
+Flight_tracker - CLI-приложение на Python для сбора информации и фильтрации данных о рейсах по странам.
+
+## Стек технологий
+* **Язык и управление зависимостями:** python, poetry, python-dotenv
+* **Внешние API:** OpenSky API, Nominatim API
+* **Интерфейс:** CLI
+* **Тестирование и качество кода:** pytest, pytest-cov, isort, black, flake8, mypy 
+
 
 ## Установка
 #### Клонируйте репозиторий:
@@ -10,13 +17,20 @@ git clone https://github.com/anton-pugachev-sigma/Flight_tracker
 ```
 
 #### Установите poetry:
+* **Вариант 1 (быстрый):**
 ```bash
 pip install poetry
 ```
+* **Вариант 2 (рекомендуемый):** установите изолированно по [инструкции с официального сайта](https://python-poetry.org).
 
 #### Установите все зависимости:
 ```bash
 poetry install
+```
+
+## Запуск приложения
+```bash
+poetry run python main.py
 ```
 
 ## Тестирование
