@@ -41,8 +41,6 @@ def user_interaction():
         print(country_plane)
 
 
-
-
 # filtered_aeroplanes = filter_aeroplanes(aeroplanes, filter_words)
 #
 # ranged_aeroplanes = get_aeroplanes_by_altitude(aeroplanes, altitude_range)

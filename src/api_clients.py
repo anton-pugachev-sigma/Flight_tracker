@@ -46,3 +46,12 @@ class APIPlanes(APIClient):
         response = requests.get(url=url, params=params, headers=headers)
         res = response.json()
         return res
+
+
+test_api_plane = APIPlanes()
+res = test_api_plane.get_cords("Russia")
+print(res)
+
+# Получаем информацию о самолетах в воздушном пространстве России
+test_api_plane = APIPlanes()
+info_planes = test_api_plane.get_info_planes("Russia")

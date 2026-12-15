@@ -72,21 +72,21 @@ def insert_country_data(
 
 
 def insert_aeroplane_data(
-        connection: db_connection,
-        icao: str,
-        country_id: int,
-        callsign: str | None,
-        speed: float | None,
-        altitude: float | None,
-        origin_country: str | None
+    connection: db_connection,
+    icao: str,
+    country_id: int,
+    callsign: str | None,
+    speed: float | None,
+    altitude: float | None,
+    origin_country: str | None,
 ) -> int:
     plane_data = {
-        'icao': icao,
-        'country_id': country_id,
-        'callsign': callsign,
-        'speed': speed,
-        'altitude': altitude,
-        'origin_country': origin_country
+        "icao": icao,
+        "country_id": country_id,
+        "callsign": callsign,
+        "speed": speed,
+        "altitude": altitude,
+        "origin_country": origin_country,
     }
     try:
         with connection.cursor() as cur:
