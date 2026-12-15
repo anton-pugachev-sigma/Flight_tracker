@@ -36,7 +36,7 @@ class Airplane(BasePlanes):
             raise TypeError
 
         if callsign is None or not callsign.strip():
-           callsign = 'Неизвестно'
+            callsign = "Неизвестно"
         if not isinstance(country, str):
             raise TypeError
 
