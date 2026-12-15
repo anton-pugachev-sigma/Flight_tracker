@@ -44,9 +44,19 @@ def test_database_insert_country_raises_error() -> None:
             mock_conn, 1000, 41.1851, 82.05862, -180.0, 180.0)  # type: ignore
 
 
-# def test_database_insert_airplane_success() -> None:
-#     mock_conn = MagicMock(spec=db_connection)
-#     mock_cur = mock_conn.cursor.return_value.__enter__.return_value
-#     mock_cur.fetchone = (1,)
-#     airplane_id = insert_aeroplane_data("4b1812", 2, "TVF77HR", 200.0, 4000.0, "Russia")
-#     assert airplane_id == 1
+def test_database_insert_aeroplane_success() -> None:
+    mock_conn = MagicMock(spec=db_connection)
+    mock_cur = mock_conn.cursor.return_value.__enter__.return_value
+    mock_cur.fetchone.return_value = (1,)
+    aeroplane_id = insert_aeroplane_data(mock_conn, "4b1812", 2, "TVF77HR", 200.0, 4000.0, "Russia")
+    assert aeroplane_id == 1
+
+
+def test_database_insert_aeroplane_raises_error() -> None:
+    mock_conn = MagicMock(spec=db_connection)
+    mock_cur = mock_conn.cursor.return_value.__enter__.return_value
+    mock_cur.execute.side_effect = psycopg2.DataError
+    with pytest.raises(psycopg2.DataError):
+        insert_aeroplane_data(mock_conn, "4b1812", 2, 12, 200.0, 4000.0, 67) # type: ignore
+
+    mock_cur.execute.assert_called_once()
