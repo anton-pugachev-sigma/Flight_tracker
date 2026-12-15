@@ -46,16 +46,16 @@ def insert_country_data(
     try:
         with connection.cursor() as cur:
             query = """
-            INSERT INTO countries (country_name, lamin, lomin,lamax, lomax)
+            INSERT INTO countries (country_name, lamin, lomin, lamax, lomax)
             VALUES(%(country_name)s, %(lamin)s, %(lomin)s, %(lamax)s, %(lomax)s)
             RETURNING country_id;
             """
             cur.execute(query, country_data)
             row = cur.fetchone()
-        connection.commit()
         if row is None:
             raise psycopg2.DataError
         country_id = row[0]
+        connection.commit()
         return country_id
 
     except psycopg2.DataError as err:
@@ -71,4 +71,45 @@ def insert_country_data(
         raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
 
 
-# def insert
+def insert_aeroplane_data(
+        connection: db_connection,
+        icao: str,
+        country_id: int,
+        callsign: str | None,
+        speed: float | None,
+        altitude: float | None,
+        origin_country: str | None
+) -> int:
+    plane_data = {
+        'icao': icao,
+        'country_id': country_id,
+        'callsign': callsign,
+        'speed': speed,
+        'altitude': altitude,
+        'origin_country': origin_country
+    }
+    try:
+        with connection.cursor() as cur:
+            query = """
+            INSERT INTO aeroplanes (icao, country_id, callsign, speed, altitude, origin_country)
+            VALUES(%(icao)s, %(country_id)s, %(callsign)s, %(speed)s, %(altitude)s, %(origin_country)s)
+            RETURNING aeroplane_id
+            """
+            cur.execute(query, plane_data)
+            row = cur.fetchone()
+        if row is None:
+            raise psycopg2.DataError
+        aeroplane_id = row[0]
+        connection.commit()
+        return aeroplane_id
+    except psycopg2.DataError as err:
+        connection.rollback()
+        raise psycopg2.DataError("Произошла ошибка обработки данных!") from err
+
+    except psycopg2.IntegrityError as err:
+        connection.rollback()
+        raise psycopg2.IntegrityError("Нарушена реляционная целостность БД!") from err
+
+    except psycopg2.DatabaseError as err:
+        connection.rollback()
+        raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
