@@ -9,6 +9,25 @@ class DBManager:
     def __init__(self, conn: db_connection) -> None:
         self.conn = conn
 
+    def get_countries_and_aeroplanes_count(self) -> list[RealDictRow]:
+        """Метод для получения списка стран и кол-ва самолётов в их воздушном пространстве"""
+        conn = self.conn
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                get_countries = """
+                SELECT country_name, COUNT(aeroplane_id) as quantity_plane
+                FROM countries
+                LEFT JOIN aeroplanes USING(country_id)
+                GROUP BY country_id
+                ORDER BY quantity_plane;
+                """
+                cur.execute(get_countries)
+                planes = cur.fetchall()
+            return planes
+        except psycopg2.DatabaseError as err:
+            conn.rollback()
+            raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
+
     def get_all_aeroplanes(self) -> list[RealDictRow]:
         """Метод для получения информации о всех самолётах"""
         conn = self.conn
@@ -72,7 +91,6 @@ class DBManager:
             conn.rollback()
             raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
 
-
     def get_aeroplanes_with_keyword(self, temp: str) -> list[RealDictRow]:
         """Метод для получения самолётов, в позывном которого содержатся переданные символы"""
         conn = self.conn
@@ -84,7 +102,7 @@ class DBManager:
                 JOIN countries USING(country_id)
                 WHERE callsign ILIKE %(keyword)s;
                 """
-                cur.execute(get_aeroplanes, {'keyword': f'%{temp}%'})
+                cur.execute(get_aeroplanes, {"keyword": f"%{temp}%"})
                 planes = cur.fetchall()
             return planes
         except psycopg2.DatabaseError as err:
