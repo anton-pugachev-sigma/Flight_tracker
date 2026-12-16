@@ -3,6 +3,7 @@ from typing import Any
 import pytest
 
 from src.airplanes import Airplane
+from src.database import create_connection_db
 
 
 @pytest.fixture
@@ -108,3 +109,17 @@ def get_planes_json() -> list[dict[str, Any]]:
         {"callsign": "SWR438A", "country": "UK", "high_m": 420.0, "speed": 4000.0},
         {"callsign": "SWR438A", "country": "USA", "high_m": 4000.0, "speed": 200.0},
     ]
+
+
+@pytest.fixture
+def create_check_conn():
+    conn = create_connection_db('flight_tracker_test')
+    yield conn
+    conn.rollback()
+    with conn.cursor() as cur:
+        truncate_table_country = """
+        TRUNCATE TABLE countries RESTART IDENTITY CASCADE;
+        """
+        cur.execute(truncate_table_country)
+    conn.commit()
+    conn.close()
