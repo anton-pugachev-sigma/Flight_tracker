@@ -4,8 +4,11 @@ import psycopg2
 import pytest
 from psycopg2.extensions import connection as db_connection
 
-from src.database import (create_connection_db, insert_aeroplane_data,
-                          insert_country_data)
+from src.database import (
+    create_connection_db,
+    insert_aeroplane_data,
+    insert_country_data,
+)
 
 
 @patch("psycopg2.connect")

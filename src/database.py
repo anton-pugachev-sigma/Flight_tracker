@@ -7,7 +7,7 @@ from psycopg2.extensions import connection as db_connection
 load_dotenv()
 
 
-def create_connection_db(db_name:str | None= None) -> db_connection:
+def create_connection_db(db_name: str | None = None) -> db_connection:
     """Функция для создания соединения с БД"""
     try:
         if db_name is None:

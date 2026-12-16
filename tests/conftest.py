@@ -113,7 +113,7 @@ def get_planes_json() -> list[dict[str, Any]]:
 
 @pytest.fixture
 def create_check_conn():
-    conn = create_connection_db('flight_tracker_test')
+    conn = create_connection_db("flight_tracker_test")
     yield conn
     conn.rollback()
     with conn.cursor() as cur:
