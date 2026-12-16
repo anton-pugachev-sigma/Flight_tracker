@@ -7,9 +7,11 @@ from psycopg2.extensions import connection as db_connection
 load_dotenv()
 
 
-def create_connection_db() -> db_connection:
+def create_connection_db(db_name:str | None= None) -> db_connection:
+    """Функция для создания соединения с БД"""
     try:
-        db_name = os.getenv("DB_NAME")
+        if db_name is None:
+            db_name = os.getenv("DB_NAME")
         db_user = os.getenv("DB_USER")
         password = os.getenv("DB_PASSWORD")
         db_host = os.getenv("DB_HOST")
@@ -34,6 +36,7 @@ def insert_country_data(
     lamax: float,
     lomax: float,
 ) -> int:
+    """Функция для вставки данных о стране в БД"""
 
     country_data = {
         "country_name": country_name,
@@ -80,6 +83,7 @@ def insert_aeroplane_data(
     altitude: float | None,
     origin_country: str | None,
 ) -> int:
+    """Функция для вставки данных о самолёте в БД"""
     plane_data = {
         "icao": icao,
         "country_id": country_id,
