@@ -1,11 +1,13 @@
 import psycopg2
 from psycopg2.extensions import connection as db_connection
+from psycopg2.extras import RealDictCursor, RealDictRow
+
+
 class DBManager:
     """Класс для работы с БД"""
 
     def __init__(self, conn: db_connection) -> None:
         self.conn = conn
-
 
     def get_avg_speed(self) -> float:
         """Метод для расчёта средней скорости самолётов"""
@@ -26,9 +28,28 @@ class DBManager:
 
         except psycopg2.ProgrammingError as err:
             conn.rollback()
-            raise psycopg2.ProgrammingError("Произошла ошибка при программировании бд!") from err
+            raise psycopg2.ProgrammingError(
+                "Произошла ошибка при программировании бд!"
+            ) from err
 
         except psycopg2.DatabaseError as err:
             conn.rollback()
             raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
 
+    def get_aeroplanes_with_higher_speed(self) -> list[RealDictRow]:
+        """Метод для получения списка самолётов, скорость которых выше средней"""
+        conn = self.conn
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                get_aeroplanes = """
+                SELECT aeroplane_id, icao, country_id, callsign, speed, altitude, origin_country
+                FROM aeroplanes
+                WHERE speed > (SELECT AVG(speed) FROM aeroplanes)
+                ORDER BY speed DESC;
+                """
+                cur.execute(get_aeroplanes)
+                planes = cur.fetchall()
+            return planes
+        except psycopg2.DatabaseError as err:
+            conn.rollback()
+            raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
