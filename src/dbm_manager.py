@@ -71,3 +71,22 @@ class DBManager:
         except psycopg2.DatabaseError as err:
             conn.rollback()
             raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
+
+
+    def get_aeroplanes_with_keyword(self, temp: str) -> list[RealDictRow]:
+        """Метод для получения самолётов, в позывном которого содержатся переданные символы"""
+        conn = self.conn
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                get_aeroplanes = """
+                SELECT aeroplane_id, icao, country_name, callsign, speed, altitude, origin_country
+                FROM aeroplanes
+                JOIN countries USING(country_id)
+                WHERE callsign ILIKE %(keyword)s;
+                """
+                cur.execute(get_aeroplanes, {'keyword': f'%{temp}%'})
+                planes = cur.fetchall()
+            return planes
+        except psycopg2.DatabaseError as err:
+            conn.rollback()
+            raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
