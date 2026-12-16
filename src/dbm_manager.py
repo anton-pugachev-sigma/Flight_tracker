@@ -9,6 +9,23 @@ class DBManager:
     def __init__(self, conn: db_connection) -> None:
         self.conn = conn
 
+    def get_all_aeroplanes(self) -> list[RealDictRow]:
+        """Метод для получения информации о всех самолётах"""
+        conn = self.conn
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                get_aeroplanes = """
+                SELECT aeroplane_id, icao, country_name, callsign, speed, altitude, origin_country
+                FROM aeroplanes
+                JOIN countries USING(country_id);
+                """
+                cur.execute(get_aeroplanes)
+                planes = cur.fetchall()
+            return planes
+        except psycopg2.DatabaseError as err:
+            conn.rollback()
+            raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
+
     def get_avg_speed(self) -> float:
         """Метод для расчёта средней скорости самолётов"""
         conn = self.conn
@@ -42,8 +59,9 @@ class DBManager:
         try:
             with conn.cursor(cursor_factory=RealDictCursor) as cur:
                 get_aeroplanes = """
-                SELECT aeroplane_id, icao, country_id, callsign, speed, altitude, origin_country
+                SELECT aeroplane_id, icao, country_name, callsign, speed, altitude, origin_country
                 FROM aeroplanes
+                JOIN countries USING(country_id)
                 WHERE speed > (SELECT AVG(speed) FROM aeroplanes)
                 ORDER BY speed DESC;
                 """
