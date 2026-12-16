@@ -44,7 +44,8 @@ def test_database_insert_country_raises_error() -> None:
     mock_cursor.execute.side_effect = psycopg2.DataError
     with pytest.raises(psycopg2.DataError):
         insert_country_data(
-            mock_conn, 1000, 41.1851, 82.05862, -180.0, 180.0)  # type: ignore
+            mock_conn, 1000, 41.1851, 82.05862, -180.0, 180.0  # type: ignore
+        )  # type: ignore
 
 
 def test_database_insert_aeroplane_success() -> None:
