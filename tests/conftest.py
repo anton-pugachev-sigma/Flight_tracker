@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 
 from src.airplanes import Airplane
-from src.database import create_connection_db
+from src.database import create_connection_db, insert_aeroplane_data, insert_country_data
 
 
 @pytest.fixture
@@ -123,3 +123,12 @@ def create_check_conn():
         cur.execute(truncate_table_country)
     conn.commit()
     conn.close()
+
+
+@pytest.fixture
+def insert_data(create_check_conn):
+    conn = create_check_conn
+    insert_country_data(conn, "Russia", 41.1851, 82.05862, -180.0, 180.0)
+    insert_aeroplane_data(conn, "4b1812", 1, "TVF77HR", 200.0, 4000.0, "Russia")
+    insert_aeroplane_data(conn, "4basds", 1, "TVF77HR", 250.0, 4000.0, "Russia")
+    insert_aeroplane_data(conn, "4asdasd", 1, "TVF77HR", 300.0, 4000.0, "Russia")
