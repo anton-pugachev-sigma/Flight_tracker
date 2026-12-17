@@ -33,9 +33,9 @@ def test_bad_country_raise_error() -> None:
         Airplane("SWR438A", 123, 20.0, 200.0)  # type: ignore
 
 
-def test_bad_callsign_raise_error() -> None:
-    with pytest.raises(ValueError):
-        Airplane("", "russia", 20.0, 200.0)
+def test_bad_callsign_set_unknown() -> None:
+    airplane = Airplane("", "russia", 20.0, 200.0)
+    assert airplane.callsign == "Неизвестно"
 
 
 def test_equal_speed_success() -> None:
