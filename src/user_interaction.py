@@ -9,6 +9,8 @@ from src.database import (create_connection_db, insert_aeroplane_data,
                           insert_country_data)
 from src.dbm_manager import DBManager
 from src.json_saver import JsonFileSaver
+from psycopg2.extensions import connection as db_connection
+
 
 
 def ask_yes_no() -> bool:
@@ -62,6 +64,30 @@ def single_country_mode():
         print(country_plane)
 
 
+def clear_table(conn: db_connection):
+    """Функция для очистки таблицы"""
+    try:
+        with conn.cursor() as cur:
+            truncate_table_country = """
+                TRUNCATE TABLE countries RESTART IDENTITY CASCADE;
+                """
+            cur.execute(truncate_table_country)
+        conn.commit()
+    except psycopg2.DatabaseError as err:
+        raise psycopg2.DatabaseError("Произошла ошибка при работе с БД!") from err
+
+
+def ask_quantity_countries(conn: db_connection) -> list:
+    print("Введите кол-во стран для отслеживания")
+    cnt = int(input())
+    countries = []
+    while cnt > 0:
+        print("Введите название страны для поиска информации")
+        countries.append(input())
+        cnt -= 1
+        print(f"Осталось ввести {cnt} стран")
+    return countries
+
 def print_aeroplane(plane: dict[str, Any]) -> str:
     """Метод для вывода читаемой информации о самолёте"""
     beautiful_string = f"""
@@ -75,25 +101,11 @@ def multiple_country_mode():
     """Функция для работы с режимом множества стран"""
     conn = create_connection_db()
     try:
-        with conn.cursor() as cur:
-            truncate_table_country = """
-                TRUNCATE TABLE countries RESTART IDENTITY CASCADE;
-                """
-            cur.execute(truncate_table_country)
-        conn.commit()
-
-        print("Введите кол-во стран для отслеживания")
-        cnt = int(input())
-        countries = []
-        while cnt > 0:
-            print("Введите название страны для поиска информации")
-            countries.append(input())
-            cnt -= 1
-            print(f"Осталось ввести {cnt} стран")
-
+        clear_table(conn)
+        countries = ask_quantity_countries(conn)
         api = APIPlanes()
         for country in countries:
-            print(country)
+            # print(country)
             cords = api.get_cords(country)
             if len(cords) < 4:
                 print(f"Программа не смогла обработать  страну: {country}")
