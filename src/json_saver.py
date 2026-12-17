@@ -111,13 +111,3 @@ class JsonFileSaver(BaseFileSaver):
         if len_start != len_end:
             with open(self.way, "w", encoding="UTF-8") as file:
                 file.write(json.dumps(planes_list, ensure_ascii=False, indent=4))
-
-
-# a  = JsonFileSaver()
-# plane_a = Airplane("SWR438A", "UK", 420.0, 4000.0)
-# a.insert_info_plane(plane_a)
-# path = get_root() / 'data' / 'planes.json'
-# with open(path, 'r', encoding='Utf-8') as file:
-#     res = json.load(file)
-#     print(type(res))
-# print(res[0])
