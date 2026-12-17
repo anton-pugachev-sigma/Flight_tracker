@@ -3,8 +3,11 @@ from typing import Any
 import pytest
 
 from src.airplanes import Airplane
-from src.database import (create_connection_db, insert_aeroplane_data,
-                          insert_country_data)
+from src.database import (
+    create_connection_db,
+    insert_aeroplane_data,
+    insert_country_data,
+)
 
 
 @pytest.fixture
