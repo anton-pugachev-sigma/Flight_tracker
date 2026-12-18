@@ -22,7 +22,7 @@ class BasePlanes(ABC):
         pass
 
 
-class Airplane(BasePlanes):
+class Aeroplane(BasePlanes):
     """Класс для работы с информацией о самолетах."""
 
     __callsign: str
@@ -67,17 +67,17 @@ class Airplane(BasePlanes):
         return f"{self.callsign} | {self.country} | {self.high_m} | {self.speed}"
 
     def __lt__(self, other):
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             return NotImplemented
         return self.__high_m < other.high_m
 
     def __gt__(self, other):
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             return NotImplemented
         return self.__high_m > other.high_m
 
     def __eq__(self, other):
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             return NotImplemented
         return self.__high_m == other.high_m
 
@@ -98,24 +98,24 @@ class Airplane(BasePlanes):
         return self.__speed
 
     def equal_speed(self, other) -> bool:
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             raise TypeError
         return self.speed == other.speed
 
     def best_speed(self, other) -> bool:
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             raise TypeError
 
         return self.speed > other.speed
 
     def equal_high_m(self, other) -> bool:
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             raise TypeError
 
         return self.high_m == other.high_m
 
     def best_high_m(self, other) -> bool:
-        if not isinstance(other, Airplane):
+        if not isinstance(other, Aeroplane):
             raise TypeError
 
         return self.high_m > other.high_m
