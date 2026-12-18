@@ -7,7 +7,10 @@ from psycopg2.extensions import connection as db_connection
 from src.airplanes import Airplane
 from src.api_clients import APIPlanes
 from src.database import (
+    clear_tables,
+    create_aeroplanes_table,
     create_connection_db,
+    create_countries_table,
     insert_aeroplane_data,
     insert_country_data,
 )
@@ -64,19 +67,6 @@ def single_country_mode():
     print("Отфильтрованные самолеты по странам:")
     for country_plane in filtered_planes:
         print(country_plane)
-
-
-def clear_tables(conn: db_connection):
-    """Функция для очистки таблицы"""
-    try:
-        with conn.cursor() as cur:
-            truncate_table_country = """
-                TRUNCATE TABLE countries RESTART IDENTITY CASCADE;
-                """
-            cur.execute(truncate_table_country)
-        conn.commit()
-    except psycopg2.DatabaseError as err:
-        raise psycopg2.DatabaseError("Произошла ошибка при работе с БД!") from err
 
 
 def ask_quantity_countries() -> list:
@@ -202,6 +192,8 @@ def multiple_country_mode():
     """Функция для работы с режимом множества стран"""
     conn = create_connection_db()
     try:
+        create_countries_table(conn)
+        create_aeroplanes_table(conn)
         clear_tables(conn)
         countries = ask_quantity_countries()
         process_countries_and_planes(conn, countries)
