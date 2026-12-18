@@ -4,7 +4,7 @@ from typing import Any
 import psycopg2
 from psycopg2.extensions import connection as db_connection
 
-from src.airplanes import Airplane
+from src.aeroplanes import Aeroplane
 from src.api_clients import APIPlanes
 from src.database import (
     clear_tables,
@@ -49,7 +49,7 @@ def single_country_mode():
     ).split()
     api = APIPlanes()
     aeroplanes = api.get_info_planes(country)
-    aeroplanes = Airplane.cast_to_object_list(aeroplanes)
+    aeroplanes = Aeroplane.cast_to_object_list(aeroplanes)
 
     json_saver = JsonFileSaver()
     for plane in aeroplanes:
