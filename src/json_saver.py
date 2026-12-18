@@ -1,7 +1,7 @@
 import json
 from abc import ABC, abstractmethod
 
-from src.airplanes import Airplane
+from src.aeroplanes import Aeroplane
 from src.get_root import get_root
 
 
@@ -9,7 +9,7 @@ class BaseFileSaver(ABC):
     """Класс-шаблон для работы с информацией о самолетах в файле"""
 
     @abstractmethod
-    def insert_info_plane(self, plane: Airplane) -> None:
+    def insert_info_plane(self, plane: Aeroplane) -> None:
         pass
 
     @abstractmethod
@@ -20,11 +20,11 @@ class BaseFileSaver(ABC):
         country: str | None = None,
         high_m: float | None = None,
         speed: float | None = None,
-    ) -> list[Airplane]:
+    ) -> list[Aeroplane]:
         pass
 
     @abstractmethod
-    def delete_info_plane(self, plane: Airplane) -> None:
+    def delete_info_plane(self, plane: Aeroplane) -> None:
         pass
 
 
@@ -52,8 +52,8 @@ class JsonFileSaver(BaseFileSaver):
             planes_list = []
         return planes_list
 
-    def insert_info_plane(self, plane: Airplane) -> None:
-        if not isinstance(plane, Airplane):
+    def insert_info_plane(self, plane: Aeroplane) -> None:
+        if not isinstance(plane, Aeroplane):
             raise TypeError
         planes_list = self.read_data()
         planes_list.append(plane.become_to_dict())
@@ -67,7 +67,7 @@ class JsonFileSaver(BaseFileSaver):
         country: str | None = None,
         high_m: float | None = None,
         speed: float | None = None,
-    ) -> list[Airplane]:
+    ) -> list[Aeroplane]:
 
         planes = self.read_data()
         filtered_planes = planes
@@ -95,11 +95,11 @@ class JsonFileSaver(BaseFileSaver):
                 plane for plane in filtered_planes if plane["speed"] == speed
             ]
 
-        final_planes = [Airplane(**plane) for plane in filtered_planes]
+        final_planes = [Aeroplane(**plane) for plane in filtered_planes]
         return final_planes
 
-    def delete_info_plane(self, plane: Airplane):
-        if not isinstance(plane, Airplane):
+    def delete_info_plane(self, plane: Aeroplane):
+        if not isinstance(plane, Aeroplane):
             raise TypeError
         planes_list = self.read_data()
         len_start = len(planes_list)

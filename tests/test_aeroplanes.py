@@ -1,14 +1,14 @@
 import pytest
 
-from src.airplanes import Aeroplane
+from src.aeroplanes import Aeroplane
 
 
-def test_init_airplane_object_success() -> None:
-    airplane = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
-    assert airplane.callsign == "SWR438A"
-    assert airplane.country == "USA"
-    assert airplane.high_m == 4000.0
-    assert airplane.speed == 200.0
+def test_init_aeroplane_object_success() -> None:
+    aeroplane = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    assert aeroplane.callsign == "SWR438A"
+    assert aeroplane.country == "USA"
+    assert aeroplane.high_m == 4000.0
+    assert aeroplane.speed == 200.0
 
 
 def test_bad_speed_raise_error() -> None:
@@ -17,10 +17,10 @@ def test_bad_speed_raise_error() -> None:
 
 
 #
-def test_none_args_airplane_returns_zero() -> None:
-    airplane = Aeroplane("SWR438A", "USA", None, None)  # type: ignore
-    assert airplane.high_m == 0.0
-    assert airplane.speed == 0.0
+def test_none_args_aeroplane_returns_zero() -> None:
+    aeroplane = Aeroplane("SWR438A", "USA", None, None)  # type: ignore
+    assert aeroplane.high_m == 0.0
+    assert aeroplane.speed == 0.0
 
 
 def test_bad_high_m_raise_error() -> None:
@@ -34,68 +34,68 @@ def test_bad_country_raise_error() -> None:
 
 
 def test_bad_callsign_set_unknown() -> None:
-    airplane = Aeroplane("", "russia", 20.0, 200.0)
-    assert airplane.callsign == "Неизвестно"
+    aeroplane = Aeroplane("", "russia", 20.0, 200.0)
+    assert aeroplane.callsign == "Неизвестно"
 
 
 def test_equal_speed_success() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
-    airplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 
-    assert airplane_1.equal_speed(airplane_2) is True
+    assert aeroplane_1.equal_speed(aeroplane_2) is True
 
 
 def test_equal_speed_diff_class_raise_error() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
     num = 10
 
     with pytest.raises(TypeError):
-        airplane_1.equal_speed(num)
+        aeroplane_1.equal_speed(num)
 
 
 def test_best_speed_success() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
-    airplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
+    aeroplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 
-    assert airplane_1.best_speed(airplane_2) is True
+    assert aeroplane_1.best_speed(aeroplane_2) is True
 
 
 def test_best_speed_diff_class_raise_typeerror() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
     string = "mumu"
 
     with pytest.raises(TypeError):
-        airplane_1.best_speed(string)
+        aeroplane_1.best_speed(string)
 
 
 def test_equal_high_m_success() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
-    airplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 
-    assert airplane_1.equal_high_m(airplane_2) is True
+    assert aeroplane_1.equal_high_m(aeroplane_2) is True
 
 
 def test_equal_high_m_diff_class_raise_error() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
     num = 10
 
     with pytest.raises(TypeError):
-        airplane_1.equal_high_m(num)
+        aeroplane_1.equal_high_m(num)
 
 
 def test_best_high_m_success() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4200.0, 200.0)
-    airplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4200.0, 200.0)
+    aeroplane_2 = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 
-    assert airplane_1.best_high_m(airplane_2) is True
+    assert aeroplane_1.best_high_m(aeroplane_2) is True
 
 
 def test_best_high_m_diff_class_raise_typeerror() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
+    aeroplane_1 = Aeroplane("SWR438A", "USA", 4000.0, 210.0)
     string = "mumu"
 
     with pytest.raises(TypeError):
-        airplane_1.best_high_m(string)
+        aeroplane_1.best_high_m(string)
 
 
 def test_cast_to_object_list_success(get_info_plane) -> None:
@@ -106,6 +106,6 @@ def test_cast_to_object_list_success(get_info_plane) -> None:
     assert planes[0].country == "Estonia"
 
 
-def test_airplane_negative_height_returns_zero() -> None:
-    airplane_1 = Aeroplane("SWR438A", "USA", -4200.0, 200.0)
-    assert airplane_1.high_m == 0.0
+def test_aeroplane_negative_height_returns_zero() -> None:
+    aeroplane_1 = Aeroplane("SWR438A", "USA", -4200.0, 200.0)
+    assert aeroplane_1.high_m == 0.0

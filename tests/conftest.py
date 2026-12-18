@@ -2,7 +2,7 @@ from typing import Any
 
 import pytest
 
-from src.airplanes import Airplane
+from src.aeroplanes import Aeroplane
 from src.database import (
     create_connection_db,
     insert_aeroplane_data,
@@ -100,8 +100,8 @@ def get_cord() -> list[dict[str, Any]]:
 
 
 @pytest.fixture
-def get_plane() -> Airplane:
-    return Airplane("SWR438A", "USA", 4000.0, 200.0)
+def get_plane() -> Aeroplane:
+    return Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 
 
 @pytest.fixture
