@@ -72,7 +72,7 @@ poetry run mypy .
 | **`json_saver`**       | ООП для работы с json, считывание данных, фильтрация данных, удаление и вставка                                     |
 | **`user_interaction`** | Взаимодействие с пользователем в двух режимах: одна страна, множество.                                              |
 
-#### Примеры использования api_clients.py
+#### Примеры использования api_clients.py (работа с api клиентами)
 ```python
 from src.api_clients import APIPlanes
 
@@ -141,3 +141,32 @@ aeroplane_check = aeroplanes[0].country  # Вернёт 'Estonia'
 aeroplane_to_dict = Aeroplane("SWR438A", "USA", 4000.0, 200.0)
 dict_data = aeroplane_to_dict.become_to_dict()  # вернёт словарь, где ключи - названия атрибутов класса.
 ```
+
+#### Примеры использования database.py (Базы данных)
+
+```python
+from src.database import (create_connection_db, create_countries_table, create_aeroplanes_table, insert_country_data,
+                          insert_aeroplane_data, clear_tables)
+# Инициализируем БД
+connection = create_connection_db() # Создаём соединение с БД
+create_countries_table(connection) # Создаём таблицу стран
+create_aeroplanes_table(connection) # Создаём таблицу самолётов
+
+# Вставляем данные о странах
+insert_country_data(connection, 'Russia', 41.1851, -180.0, 82.05862, 180.0) 
+insert_country_data(connection, 'Germany', 41.1851, -180.0, 82.05862, 180.0)
+
+# Вставляем данные о самолётах
+insert_aeroplane_data(connection, '4b1812', 1, 'TVF77HR', 200.0, 4000.0, 'Russia')
+insert_aeroplane_data(connection, '4basds', 2, 'TVF77pp', 250.0, 4000.0, 'Russia')
+insert_aeroplane_data(connection, '4asdasd', 1, 'TVF77pp', 300.0, 4000.0, 'Russia')
+
+# Заканчиваем работу с БД
+clear_tables(connection) # Удаляем все данные из таблиц
+connection.commit() # Подтверждаем изменения
+connection.close() # Закрываем соединение с БД
+```
+
+
+## Глоссарий
+- **БД** - база данных
