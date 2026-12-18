@@ -72,7 +72,7 @@ poetry run mypy .
 | **`json_saver`**       | ООП для работы с json, считывание данных, фильтрация данных, удаление и вставка                                     |
 | **`user_interaction`** | Взаимодействие с пользователем в двух режимах: одна страна, множество.                                              |
 
-#### Примеры использования api_clients.py (работа с api клиентами)
+#### Примеры использования api_clients.py (работы с api клиентами)
 ```python
 from src.api_clients import APIPlanes
 
@@ -85,7 +85,7 @@ test_api_plane = APIPlanes()
 info_planes = test_api_plane.get_info_planes("Russia")
 ```
 
-#### Примеры использования aeroplanes.py (работа с самолётами)
+#### Примеры использования aeroplanes.py (работы с самолётами)
 
 ```python
 from src.aeroplanes import Aeroplane
@@ -163,8 +163,39 @@ insert_aeroplane_data(connection, '4asdasd', 1, 'TVF77pp', 300.0, 4000.0, 'Russi
 
 # Заканчиваем работу с БД
 clear_tables(connection) # Удаляем все данные из таблиц
-connection.commit() # Подтверждаем изменения
 connection.close() # Закрываем соединение с БД
+```
+
+#### Примеры использования dbm_manager.py (аналитики данных БД)
+
+```python
+from src.database import create_connection_db
+from src.dbm_manager import DBManager
+connection = create_connection_db() # Подключаемся к БД
+dbm_manager = DBManager(connection) # Инициализируем класс аналитики данных БД
+
+# Проводим аналитику данных стран и самолётов
+
+# Получаем количество самолётов по странам
+countries = dbm_manager.get_countries_and_aeroplanes_count()
+# Пример вывода: [RealDictRow({"country_name": 'Germany', "quantity_plane": 142}), ...]
+
+# Получаем информацию о всех самолетах
+aeroplanes = dbm_manager.get_all_aeroplanes()
+# Пример вывода: [RealDictRow({'aeroplane_id': 1, 'icao': '46b82b', 'country_name': 'Spain', 'callsign': 'AEE710', 'speed': 250.51, 'altitude': 998.22, 'origin_country': 'Greece'}), ...]
+
+# Рассчитываем среднюю скорость
+avg_speed = dbm_manager.get_avg_speed()
+# Вывод: 214.4545
+
+# Получаем информацию о самолетах, скорость которых выше средней
+fast_aeroplanes = dbm_manager.get_aeroplanes_with_higher_speed()
+# Пример вывода: [RealDictRow({'aeroplane_id': 1, 'icao': '46b82b', 'country_name': 'Spain', 'callsign': 'AEE710', 'speed': 250.51, 'altitude': 998.22, 'origin_country': 'Greece'}), ...]
+
+# Получаем информацию о самолетах, отфильтрованных по позывному
+filtered_aeroplanes = dbm_manager.get_aeroplanes_with_keyword('EE')
+# Пример вывода: [RealDictRow({'aeroplane_id': 1, 'icao': '46b82b', 'country_name': 'Spain', 'callsign': 'AEE710', 'speed': 250.51, 'altitude': 998.22, 'origin_country': 'Greece'}), ...]
+connection.close()
 ```
 
 
