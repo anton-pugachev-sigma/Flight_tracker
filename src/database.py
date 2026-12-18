@@ -28,6 +28,52 @@ def create_connection_db(db_name: str | None = None) -> db_connection:
         raise psycopg2.OperationalError("Ошибка подключения к бд!") from err
 
 
+def create_countries_table(connection: db_connection):
+    """Функция для создания таблицы стран"""
+    try:
+        with connection.cursor() as cur:
+            create_table_country = """
+            CREATE TABLE IF NOT EXISTS countries
+            (
+              country_id SERIAL,
+              country_name VARCHAR(100) UNIQUE NOT NULL,
+              lamin NUMERIC(7, 4) NOT NULL,
+              lomin NUMERIC(7, 4) NOT NULL,
+              lamax NUMERIC(7, 4) NOT NULL,
+              lomax NUMERIC(7, 4) NOT NULL,
+              CONSTRAINT pk_country_id PRIMARY KEY (country_id)
+            );
+            """
+            cur.execute(create_table_country)
+        connection.commit()
+    except psycopg2.DatabaseError as err:
+        raise psycopg2.DatabaseError("Произошла ошибка при работе с БД!") from err
+
+
+def create_aeroplanes_table(connection: db_connection):
+    """Функция для создания таблицы самолётов"""
+    try:
+        with connection.cursor() as cur:
+            create_table_aeroplane = """
+            CREATE TABLE IF NOT EXISTS aeroplanes
+            (
+              aeroplane_id SERIAL,
+              icao VARCHAR(100) NOT NULL,
+              country_id INT NOT NULL,
+              callsign VARCHAR(100),
+              speed FLOAT,
+              altitude FLOAT,
+              origin_country VARCHAR(100),
+              CONSTRAINT pk_aeroplane_id PRIMARY KEY(aeroplane_id),
+              CONSTRAINT fk_country_id  FOREIGN KEY (country_id) REFERENCES countries(country_id)
+            );
+            """
+            cur.execute(create_table_aeroplane)
+        connection.commit()
+    except psycopg2.DatabaseError as err:
+        raise psycopg2.DatabaseError("Произошла ошибка при работе с БД!") from err
+
+
 def insert_country_data(
     connection: db_connection,
     country_name: str,
@@ -117,3 +163,16 @@ def insert_aeroplane_data(
     except psycopg2.DatabaseError as err:
         connection.rollback()
         raise psycopg2.DatabaseError("Произошла ошибка, связанная с бд!") from err
+
+
+def clear_tables(connection: db_connection):
+    """Функция для очистки таблиц"""
+    try:
+        with connection.cursor() as cur:
+            truncate_table_country = """
+                TRUNCATE TABLE countries RESTART IDENTITY CASCADE;
+                """
+            cur.execute(truncate_table_country)
+        connection.commit()
+    except psycopg2.DatabaseError as err:
+        raise psycopg2.DatabaseError("Произошла ошибка при работе с БД!") from err
