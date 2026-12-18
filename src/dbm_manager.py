@@ -4,7 +4,7 @@ from psycopg2.extras import RealDictCursor, RealDictRow
 
 
 class DBManager:
-    """Класс для работы с БД"""
+    """Класс для аналитики данных БД"""
 
     def __init__(self, conn: db_connection) -> None:
         self.conn = conn
