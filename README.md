@@ -29,6 +29,19 @@ pip install poetry
 poetry install
 ```
 
+## Настройка окружения и базы данных
+#### Создание файла .env из .env.example
+
+Создайте файл `.env` в корне проекта (по образцу `.env.example`) и укажите ваши параметры подключения к PostgreSQL:
+
+ ```env
+DB_NAME=your_db_name
+DB_USER=your_user
+DB_PASSWORD=your_db_password
+DB_HOST=your_host
+DB_PORT=your_port
+ ```
+
 ## Запуск приложения
 ```bash
 poetry run python main.py
@@ -106,8 +119,8 @@ is_best_speed = aeroplane_1.best_speed(aeroplane_3)  # Вернёт False, та�
 is_equal_speed = aeroplane_1.equal_speed(aeroplane_2)  # Вернёт True, т.к скорости 1-го и 2-го самолёта равны
 
 # Пример работы методов сравнения по высоте
-is_best_high = aeroplane_1.best_speed(aeroplane_3)  # Вернёт False, так как высота 1-го самолёта ниже 3-го
-is_equal_high = aeroplane_1.equal_speed(aeroplane_2)  # Вернёт True, так как высоты 1-го и 2-го самолёта равны
+is_best_high = aeroplane_1.best_high_m(aeroplane_3)  # Вернёт False, так как высота 1-го самолёта ниже 3-го
+is_equal_high = aeroplane_1.equal_high_m(aeroplane_2)  # Вернёт True, так как высоты 1-го и 2-го самолёта равны
 
 # Пример работы метода преобразования из словаря в список объектов класса
 dictionary = {
